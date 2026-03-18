@@ -66,46 +66,79 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center p-4 bg-gradient-to-br from-green-50 via-white to-orange-50">
-      <div className="absolute top-20 left-20 w-72 h-72 bg-green-200/30 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-20 right-20 w-96 h-96 bg-orange-200/30 rounded-full blur-3xl"></div>
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-green-100/20 rounded-full blur-3xl"></div>
+    <div className="min-h-screen w-full flex items-center justify-center p-4 md:p-8 bg-[#0f0f0f]">
+      <style>{`
+        .input-wrapper {
+          position: relative;
+        }
+
+        .input-wrapper input {
+          padding-left: 72px !important;
+          padding-right: 52px !important;
+          height: 58px;
+        }
+
+        .input-wrapper .left-icon {
+          position: absolute;
+          left: 24px;
+          top: 50%;
+          transform: translateY(-50%);
+          z-index: 2;
+        }
+
+        .welcome-text {
+          left: 40px;
+        }
+
+        .password-group {
+          margin-bottom: 24px;
+        }
+      `}</style>
+      <div className="absolute top-32 left-32 w-80 h-80 bg-green-500/5 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-32 right-32 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl"></div>
       
-      <div className="relative bg-white rounded-2xl shadow-2xl overflow-hidden flex max-w-[1100px] w-full max-h-[650px]">
-        <div className="w-[55%] relative h-full hidden lg:block">
+      <div className="relative bg-[#1a1a1a] rounded-[24px] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] overflow-hidden flex w-[1100px] h-[650px] border border-[#2a2a2a]">
+        <div className="w-[55%] relative h-full hidden lg:block rounded-l-[24px] overflow-hidden">
           <img 
-            src="https://images.unsplash.com/photo-1567521464027-f127ff144326?w=800&q=80" 
-            alt="Canteen" 
+            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&q=85" 
+            alt="Premium Food Combo" 
             className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent"></div>
-          <div className="absolute bottom-0 left-0 right-0 text-left flex flex-col items-start p-10">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl mb-6">
-              <UtensilsCrossed className="w-8 h-8 text-white" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/30"></div>
+          
+          <div className="absolute top-8 left-8 flex items-center gap-3">
+            <div className="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center">
+              <UtensilsCrossed className="w-6 h-6 text-white" />
             </div>
-            <h2 className="text-4xl font-bold text-white mb-3">Join Smart Canteen</h2>
-            <p className="text-white/90 text-lg max-w-md">
-              Create your account and start ordering easily.
+            <span className="text-white font-bold text-xl">Smart Canteen</span>
+          </div>
+
+          <div className="absolute bottom-0 left-0 right-0 text-left flex flex-col items-start p-12 welcome-text">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
+              Welcome Back!
+            </h2>
+            <p className="text-white/90 text-lg md:text-xl max-w-md leading-relaxed">
+              Login to Smart Canteen and order your favorite food easily.
             </p>
           </div>
         </div>
 
-        <div className="w-[45%] lg:w-[45%] bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 flex flex-col justify-center items-center p-8 lg:p-12 overflow-y-auto">
-          <div className="w-full max-w-[420px]">
-            <h1 className="text-3xl font-bold text-white mb-3">
+        <div className="w-[45%] lg:w-[45%] flex flex-col justify-center items-center p-10">
+          <div className="w-full max-w-[380px] bg-[#1e1e1e] rounded-[18px] p-8 shadow-lg">
+            <h1 className="text-3xl md:text-4xl font-bold text-white mb-2">
               Create Account
             </h1>
-            <p className="text-gray-400 mb-6">
+            <p className="text-gray-400 mb-8 text-sm">
               Join Smart Canteen today
             </p>
 
-            <div className="flex gap-4 mb-6">
+            <div className="flex gap-3 mb-8 p-1 bg-[#2a2a2a] rounded-xl">
               <button
                 onClick={() => setUserType('student')}
-                className={`flex-1 h-12 rounded-xl font-medium transition-all flex items-center justify-center gap-2 ${
+                className={`flex-1 h-11 rounded-lg font-medium transition-all flex items-center justify-center gap-2 ${
                   userType === 'student'
-                    ? 'bg-green-500 text-white shadow-lg shadow-green-500/30'
-                    : 'bg-gray-800/50 text-gray-400 hover:text-white hover:bg-gray-700/50 border border-gray-700'
+                    ? 'bg-green-500 text-white shadow-lg shadow-green-500/25'
+                    : 'bg-transparent text-gray-400 hover:text-white hover:bg-[#333]'
                 }`}
               >
                 <GraduationCap className="w-4 h-4" />
@@ -113,10 +146,10 @@ const Register = () => {
               </button>
               <button
                 onClick={() => setUserType('worker')}
-                className={`flex-1 h-12 rounded-xl font-medium transition-all flex items-center justify-center gap-2 ${
+                className={`flex-1 h-11 rounded-lg font-medium transition-all flex items-center justify-center gap-2 ${
                   userType === 'worker'
-                    ? 'bg-green-500 text-white shadow-lg shadow-green-500/30'
-                    : 'bg-gray-800/50 text-gray-400 hover:text-white hover:bg-gray-700/50 border border-gray-700'
+                    ? 'bg-green-500 text-white shadow-lg shadow-green-500/25'
+                    : 'bg-transparent text-gray-400 hover:text-white hover:bg-[#333]'
                 }`}
               >
                 <Briefcase className="w-4 h-4" />
@@ -125,7 +158,7 @@ const Register = () => {
             </div>
 
             {successMessage && (
-              <div className="bg-green-500/10 border border-green-500/20 text-green-400 px-4 py-3 rounded-xl text-sm text-center mb-5">
+              <div className="bg-green-500/10 border border-green-500/20 text-green-400 px-4 py-3 rounded-xl text-sm text-center mb-6">
                 {successMessage}
               </div>
             )}
@@ -133,14 +166,14 @@ const Register = () => {
             <form onSubmit={handleSubmit}>
               <div className="mb-5">
                 <label className="block text-sm font-medium text-gray-300 mb-2">Full Name</label>
-                <div className="relative">
-                  <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
+                <div className="input-wrapper relative">
+                  <User className="left-icon w-5 h-5 text-gray-500" />
                   <input
                     required
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full bg-gray-800/50 border border-gray-700 rounded-xl text-white placeholder-gray-500 focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20 transition-all h-14 pl-12 pr-14"
+                    className="w-full bg-white border border-gray-200 rounded-xl text-gray-900 placeholder-gray-500 focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20 transition-all h-14 pl-[72px] pr-[52px]"
                     placeholder="Enter your name"
                   />
                 </div>
@@ -148,8 +181,8 @@ const Register = () => {
 
               <div className="mb-5">
                 <label className="block text-sm font-medium text-gray-300 mb-2">Email</label>
-                <div className="relative">
-                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
+                <div className="input-wrapper relative">
+                  <Mail className="left-icon w-5 h-5 text-gray-500" />
                   <input
                     required
                     type="email"
@@ -158,7 +191,7 @@ const Register = () => {
                       setFormData({ ...formData, email: e.target.value });
                       setEmailError('');
                     }}
-                    className="w-full bg-gray-800/50 border border-gray-700 rounded-xl text-white placeholder-gray-500 focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20 transition-all h-14 pl-12 pr-14"
+                    className="w-full bg-white border border-gray-200 rounded-xl text-gray-900 placeholder-gray-500 focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20 transition-all h-14 pl-[72px] pr-[52px]"
                     placeholder="Enter your email"
                   />
                 </div>
@@ -167,22 +200,22 @@ const Register = () => {
                 )}
               </div>
               
-              <div className="mb-5">
+              <div className="mb-6 password-group">
                 <label className="block text-sm font-medium text-gray-300 mb-2">Password</label>
-                <div className="relative">
-                  <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
+                <div className="input-wrapper relative">
+                  <Lock className="left-icon w-5 h-5 text-gray-500" />
                   <input
                     required
                     type={showPassword ? 'text' : 'password'}
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                    className="w-full bg-gray-800/50 border border-gray-700 rounded-xl text-white placeholder-gray-500 focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20 transition-all h-14 pl-12 pr-14"
+                    className="w-full bg-white border border-gray-200 rounded-xl text-gray-900 placeholder-gray-500 focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20 transition-all h-14 pl-[72px] pr-[52px]"
                     placeholder="Enter a password"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 transition-colors"
+                    className="absolute right-[18px] top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 transition-colors"
                   >
                     {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                   </button>
@@ -192,13 +225,13 @@ const Register = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-12 bg-gradient-to-r from-green-500 to-green-600 text-white rounded-xl font-bold text-lg hover:from-green-600 hover:to-green-700 transition-all shadow-lg shadow-green-500/30 disabled:opacity-70 disabled:cursor-not-allowed hover:scale-[1.02] active:scale-[0.98]"
+                className="w-full h-14 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-xl font-semibold text-base hover:from-green-600 hover:to-emerald-600 transition-all shadow-lg shadow-green-500/25 disabled:opacity-70 disabled:cursor-not-allowed hover:scale-[1.02] active:scale-[0.98]"
               >
                 {loading ? 'Registering...' : 'Register'}
               </button>
             </form>
 
-            <div className="text-center mt-4">
+            <div className="text-center mt-6">
               <span className="text-gray-400">Already have an account? </span>
               <span onClick={() => navigate('/login')} className="text-green-400 font-medium cursor-pointer hover:text-green-300 transition-colors">
                 Login
